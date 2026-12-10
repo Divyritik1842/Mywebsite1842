@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FolioCraft — Instant Portfolio Website Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation Bar (Builder Mode) -->
+  <header id="builder-header" class="builder-header">
+    <div class="brand">
+      <div class="brand-logo">FC</div>
+      <div>
+        <span class="brand-name">FolioCraft</span>
+        <span class="brand-badge">Instant Portfolio Builder</span>
+      </div>
+    </div>
+
+    <div class="header-center">
+      <div class="viewport-switcher" role="group" aria-label="Preview viewport">
+        <button type="button" class="vp-btn active" data-vp="desktop" title="Desktop View">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span>Desktop</span>
+        </button>
+        <button type="button" class="vp-btn" data-vp="tablet" title="Tablet View">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span>Tablet</span>
+        </button>
+        <button type="button" class="vp-btn" data-vp="mobile" title="Mobile View">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span>Mobile</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <span id="save-status" class="save-status">Saved locally</span>
+      <button type="button" id="btn-share-link" class="btn btn-ghost" title="Copy Shareable Portfolio Link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span>Share Link</span>
+      </button>
+      <button type="button" id="btn-fullscreen-preview" class="btn btn-secondary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Full Preview</span>
+      </button>
+      <button type="button" id="btn-download-html" class="btn btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Download HTML</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="workspace" class="workspace">
+    <!-- Left Sidebar: Form & Customization -->
+    <aside id="editor-panel" class="editor-panel">
+      <!-- Quick Presets Bar -->
+      <div class="presets-bar">
+        <span class="presets-label">Quick Start:</span>
+        <button type="button" class="preset-chip" data-preset="developer">Developer</button>
+        <button type="button" class="preset-chip" data-preset="designer">Designer</button>
+        <button type="button" class="preset-chip" data-preset="student">Student</button>
+        <button type="button" class="preset-chip danger" id="btn-reset-form">Clear</button>
+      </div>
+
+      <!-- Form Navigation Tabs -->
+      <nav class="form-tabs" aria-label="Portfolio sections">
+        <button type="button" class="form-tab active" data-tab="basic">1. Basic</button>
+        <button type="button" class="form-tab" data-tab="skills">2. Skills</button>
+        <button type="button" class="form-tab" data-tab="projects">3. Projects</button>
+        <button type="button" class="form-tab" data-tab="experience">4. Experience</button>
+        <button type="button" class="form-tab" data-tab="design">5. Design &amp; Links</button>
+      </nav>
+
+      <!-- Scrollable Form Content -->
+      <div class="form-scroll">
+        <!-- TAB 1: BASIC INFO -->
+        <section id="tab-basic" class="tab-panel active">
+          <h2 class="panel-title">Personal Details</h2>
+          <p class="panel-subtitle">Fill in your basic info — your portfolio updates live on the right.</p>
+
+          <div class="avatar-upload-row">
+            <div id="avatar-preview-box" class="avatar-preview-box">
+              <span id="avatar-initials">AK</span>
+              <img id="avatar-preview-img" src="" alt="Avatar preview" hidden />
+            </div>
+            <div class="avatar-controls">
+              <label class="btn btn-secondary btn-sm file-label">
+                Upload Photo
+                <input type="file" id="input-avatar-file" accept="image/*" hidden />
+              </label>
+              <button type="button" id="btn-remove-avatar" class="btn btn-ghost btn-sm">Use Initials</button>
+              <input type="url" id="input-avatar-url" class="input-field mt-1" placeholder="Or paste image URL..." />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="input-name">Full Name *</label>
+              <input type="text" id="input-name" class="input-field" placeholder="e.g. Aarav Sharma" />
+            </div>
+            <div class="form-group">
+              <label for="input-role">Headline / Role *</label>
+              <input type="text" id="input-role" class="input-field" placeholder="e.g. Full-Stack Developer" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="input-bio">About / Short Bio *</label>
+            <textarea id="input-bio" class="input-field textarea" rows="3" placeholder="Tell visitors who you are, what you build, and what excites you..."></textarea>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="input-location">Location</label>
+              <input type="text" id="input-location" class="input-field" placeholder="e.g. Bengaluru, India" />
+            </div>
+            <div class="form-group">
+              <label for="input-email">Contact Email *</label>
+              <input type="email" id="input-email" class="input-field" placeholder="you@example.com" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="input-availability">Status Badge</label>
+              <input type="text" id="input-availability" class="input-field" placeholder="e.g. Open to Work" />
+            </div>
+            <div class="form-group">
+              <label for="input-cta">Hero Button Text</label>
+              <input type="text" id="input-cta" class="input-field" placeholder="e.g. Hire Me" />
+            </div>
+          </div>
+
+          <div class="step-footer">
+            <span></span>
+            <button type="button" class="btn btn-primary btn-next-tab" data-next="skills">Next: Skills &rarr;</button>
+          </div>
+        </section>
+
+        <!-- TAB 2: SKILLS -->
+        <section id="tab-skills" class="tab-panel">
+          <h2 class="panel-title">Skills &amp; Tools</h2>
+          <p class="panel-subtitle">Type a skill and press Enter, or click suggestions below.</p>
+
+          <div class="form-group">
+            <label for="input-skill">Add a Skill</label>
+            <div class="inline-input-group">
+              <input type="text" id="input-skill" class="input-field" placeholder="e.g. React, Python, Figma..." />
+              <button type="button" id="btn-add-skill" class="btn btn-primary">Add</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Your Skills</label>
+            <div id="skills-list" class="tags-container"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Popular Suggestions (Click to add)</label>
+            <div id="skill-suggestions" class="suggestions-container">
+              <button type="button" class="suggestion-chip">+ JavaScript</button>
+              <button type="button" class="suggestion-chip">+ TypeScript</button>
+              <button type="button" class="suggestion-chip">+ React</button>
+              <button type="button" class="suggestion-chip">+ Next.js</button>
+              <button type="button" class="suggestion-chip">+ Node.js</button>
+              <button type="button" class="suggestion-chip">+ Python</button>
+              <button type="button" class="suggestion-chip">+ UI/UX Design</button>
+              <button type="button" class="suggestion-chip">+ Figma</button>
+              <button type="button" class="suggestion-chip">+ Tailwind CSS</button>
+              <button type="button" class="suggestion-chip">+ SQL</button>
+              <button type="button" class="suggestion-chip">+ Docker</button>
+              <button type="button" class="suggestion-chip">+ Git</button>
+            </div>
+          </div>
+
+          <div class="step-footer">
+            <button type="button" class="btn btn-ghost btn-next-tab" data-next="basic">&larr; Basic</button>
+            <button type="button" class="btn btn-primary btn-next-tab" data-next="projects">Next: Projects &rarr;</button>
+          </div>
+        </section>
+
+        <!-- TAB 3: PROJECTS -->
+        <section id="tab-projects" class="tab-panel">
+          <div class="panel-header-row">
+            <div>
+              <h2 class="panel-title">Featured Projects</h2>
+              <p class="panel-subtitle">Showcase your best work with links and tech tags.</p>
+            </div>
+            <button type="button" id="btn-add-project" class="btn btn-primary btn-sm">+ Add Project</button>
+          </div>
+
+          <div id="projects-editor-list" class="repeater-list"></div>
+
+          <div class="step-footer">
+            <button type="button" class="btn btn-ghost btn-next-tab" data-next="skills">&larr; Skills</button>
+            <button type="button" class="btn btn-primary btn-next-tab" data-next="experience">Next: Experience &rarr;</button>
+          </div>
+        </section>
+
+        <!-- TAB 4: EXPERIENCE & EDUCATION -->
+        <section id="tab-experience" class="tab-panel">
+          <div class="panel-header-row">
+            <div>
+              <h2 class="panel-title">Experience &amp; Education</h2>
+              <p class="panel-subtitle">Add your work history, internships, or degrees.</p>
+            </div>
+            <button type="button" id="btn-add-exp" class="btn btn-primary btn-sm">+ Add Item</button>
+          </div>
+
+          <div id="experience-editor-list" class="repeater-list"></div>
+
+          <div class="step-footer">
+            <button type="button" class="btn btn-ghost btn-next-tab" data-next="projects">&larr; Projects</button>
+            <button type="button" class="btn btn-primary btn-next-tab" data-next="design">Next: Design &amp; Links &rarr;</button>
+          </div>
+        </section>
+
+        <!-- TAB 5: DESIGN & SOCIAL LINKS -->
+        <section id="tab-design" class="tab-panel">
+          <h2 class="panel-title">Theme &amp; Appearance</h2>
+          <p class="panel-subtitle">Switch templates, colors, and fonts in one click.</p>
+
+          <div class="form-group">
+            <label>Choose Portfolio Template</label>
+            <div class="theme-cards" id="theme-selector">
+              <button type="button" class="theme-card active" data-theme="modern-glass">
+                <span class="theme-swatch swatch-glass"></span>
+                <span class="theme-name">Modern Glass</span>
+                <span class="theme-desc">Dark &amp; sleek</span>
+              </button>
+              <button type="button" class="theme-card" data-theme="minimal-editorial">
+                <span class="theme-swatch swatch-minimal"></span>
+                <span class="theme-name">Minimalist</span>
+                <span class="theme-desc">Clean light</span>
+              </button>
+              <button type="button" class="theme-card" data-theme="creative-gradient">
+                <span class="theme-swatch swatch-creative"></span>
+                <span class="theme-name">Creative</span>
+                <span class="theme-desc">Vibrant &amp; bold</span>
+              </button>
+              <button type="button" class="theme-card" data-theme="dev-terminal">
+                <span class="theme-swatch swatch-terminal"></span>
+                <span class="theme-name">Developer</span>
+                <span class="theme-desc">Code aesthetic</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Accent Color</label>
+              <div class="color-picker-row">
+                <button type="button" class="color-dot active" data-color="#6366f1" style="background:#6366f1" title="Indigo"></button>
+                <button type="button" class="color-dot" data-color="#10b981" style="background:#10b981" title="Emerald"></button>
+                <button type="button" class="color-dot" data-color="#f43f5e" style="background:#f43f5e" title="Rose"></button>
+                <button type="button" class="color-dot" data-color="#f59e0b" style="background:#f59e0b" title="Amber"></button>
+                <button type="button" class="color-dot" data-color="#06b6d4" style="background:#06b6d4" title="Cyan"></button>
+                <button type="button" class="color-dot" data-color="#8b5cf6" style="background:#8b5cf6" title="Violet"></button>
+                <input type="color" id="input-accent-custom" class="color-input" value="#6366f1" title="Custom Color" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="input-font">Font Style</label>
+              <select id="input-font" class="input-field">
+                <option value="jakarta">Plus Jakarta Sans (Modern)</option>
+                <option value="space">Space Grotesk (Tech)</option>
+                <option value="playfair">Playfair + Inter (Editorial)</option>
+                <option value="mono">JetBrains Mono (Developer)</option>
+              </select>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <h2 class="panel-title">Social &amp; Resume Links</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="input-github">GitHub URL</label>
+              <input type="url" id="input-github" class="input-field" placeholder="https://github.com/username" />
+            </div>
+            <div class="form-group">
+              <label for="input-linkedin">LinkedIn URL</label>
+              <input type="url" id="input-linkedin" class="input-field" placeholder="https://linkedin.com/in/username" />
+            </div>
+            <div class="form-group">
+              <label for="input-twitter">Twitter / X URL</label>
+              <input type="url" id="input-twitter" class="input-field" placeholder="https://x.com/username" />
+            </div>
+            <div class="form-group">
+              <label for="input-website">Personal Website</label>
+              <input type="url" id="input-website" class="input-field" placeholder="https://yoursite.com" />
+            </div>
+            <div class="form-group">
+              <label for="input-resume">Resume / CV Link</label>
+              <input type="url" id="input-resume" class="input-field" placeholder="https://drive.google.com/..." />
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <h2 class="panel-title">Backup &amp; Print</h2>
+          <div class="backup-actions">
+            <button type="button" id="btn-export-json" class="btn btn-secondary btn-sm">Export JSON</button>
+            <label class="btn btn-secondary btn-sm file-label">
+              Import JSON
+              <input type="file" id="input-import-json" accept="application/json" hidden />
+            </label>
+            <button type="button" id="btn-print-pdf" class="btn btn-secondary btn-sm">Print / Save PDF</button>
+          </div>
+
+          <div class="step-footer">
+            <button type="button" class="btn btn-ghost btn-next-tab" data-next="experience">&larr; Experience</button>
+            <span></span>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Right Panel: Live Portfolio Preview -->
+    <section id="preview-stage" class="preview-stage">
+      <div id="preview-frame" class="preview-frame vp-desktop">
+        <div id="portfolio-mount"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Exit Fullscreen Button (Visible in Full Preview / Shared Link Mode) -->
+  <div id="fullscreen-controls" class="fullscreen-controls" hidden>
+    <button type="button" id="btn-exit-fullscreen" class="btn btn-primary">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      <span>Edit This Portfolio</span>
+    </button>
+    <button type="button" id="btn-fullscreen-download" class="btn btn-secondary">
+      <span>Download HTML</span>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="presets.js"></script>
+  <script src="portfolio-renderer.js"></script>
+  <script src="exporter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
